@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (window.parent && window.parent !== window) {
         window.parent.postMessage({ type: 'NEXT_PAGE' }, '*');
       } else {
-        window.location.href = './page4.html';
+        window.location.href = './4.html';
       }
     });
   }

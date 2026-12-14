@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>МИФЫ ДРЕВНЕЙ ГРЕЦИИ — страница 5</title>
+  <link rel="icon" type="image/png" href="./assets/img/icon.png">
+
+  <!-- Стили: main.css (всё общее + адаптивность), 5.css (только сцена), ui.css (интерфейс ридера) -->
+  <link rel="stylesheet" href="./assets/main.css">
+  <link rel="stylesheet" href="./assets/5.css">
+  <link rel="stylesheet" href="./assets/ui.css">
+
+  <!-- Снять лоадер сразу после загрузки страницы -->
+  <script>
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      if (loader) loader.remove();
+    });
+  </script>
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=104276774', 'ym');
+    ym(104276774, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", accurateTrackBounce: true, trackLinks: true });
+  </script>
+  <!-- /Yandex.Metrika counter -->
+
+  <script src="./postMessageHandler.js"></script>
+  <script src="./assets/ui.js"></script>
+</head>
+
+<body>
+
+  <!-- Прелоадер -->
+  <div id="loader">
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <main>
+
+    <!-- ================================================================
+         ТЕКСТ СТРАНИЦЫ
+         ================================================================ -->
+    <section id="content">
+      <div id="textbox">
+        <p>
+          Во фригийских лесах, где деревья склонялись до самой земли, обитал сатир Марсий. Однажды он нашёл флейту, которую выбросила богиня Афина, разгневанная тем, как игра искажала её прекрасное лицо. Марсий поднял инструмент и, к своему удивлению, извлёк из него такие дикие, чарующие звуки, что звери выходили из чащи, а нимфы забывали о своих танцах.
+        </p>
+        <p>
+          Опыт вскружил ему голову. Он начал верить, что его искусство превосходит искусство богов, и в конце концов дерзко бросил вызов самому Аполлону. Судьёй стали музы. Сначала играл Марсий. Его мелодии лились потоком — то страстные и тоскующие, то буйные и радостные. Казалось, в них был слышен ропот ручьёв, шелест листвы и все необузданные страсти земли. Лес замер в восторге.
+        </p>
+        <p>
+          Затем за свою кифару взялся Аполлон. Его музыка была иной. Она не захватывала стихийно, а строилась, как храм. Каждый звук занимал своё идеальное место, аккорды сменяли друг друга по незыблемым законам гармонии. В этой музыке слышался ход светил и вечный, неизменный порядок космоса. Музы признали состязание равным.
+        </p>
+        <p>
+          Тогда Аполлон, с холодной усмешкой, предложил решающее испытание: «Спой, играя!». Он перевернул кифару и, продолжая играть, запел божественным голосом. Марсий же, приставив флейту ко рту, не мог издать ни звука. Он был побеждён. Наказание за дерзость смертного, возмечтавшего о равенстве с богом, было ужасным: с Марсия живьём содрали кожу.
+        </p>
+        <img id="undertext" src="./assets/img/page-5/next-myth-btn.svg" alt="Следующий миф">
+      </div>
+    </section>
+
+    <!-- ================================================================
+         СЦЕНА — слои SVG. Позиции в 5.css, интерактив в page5.js.
+         ================================================================ -->
+    <div id="scene">
+      <div id="overflow-wrapper">
+        <!-- Три лианы (один SVG, используемый трижды) -->
+        <img class="scene__img liana" id="liana-1" src="./assets/img/page-5/liana.svg" alt="Лиана 1">
+        <img class="scene__img liana" id="liana-2" src="./assets/img/page-5/liana.svg" alt="Лиана 2">
+        <img class="scene__img liana" id="liana-3" src="./assets/img/page-5/liana.svg" alt="Лиана 3">
+
+        <!-- Части фигуры Марсия (слева, 7 частей) -->
+        <img class="scene__img marsyas-part" id="marsyas-leg-right" src="./assets/img/page-5/marsyas-leg-right.svg" alt="Правая нога Марсия">
+        <img class="scene__img marsyas-part" id="marsyas-arm-left"  src="./assets/img/page-5/marsyas-arm-left.svg"  alt="Левая рука Марсия">
+        <img class="scene__img marsyas-part" id="marsyas-torso"     src="./assets/img/page-5/marsyas-torso.svg"     alt="Тело Марсия">
+        <img class="scene__img marsyas-part" id="marsyas-leg-left"  src="./assets/img/page-5/marsyas-leg-left.svg"  alt="Левая нога Марсия">
+        <img class="scene__img marsyas-part" id="marsyas-head"      src="./assets/img/page-5/marsyas-head.svg"      alt="Голова Марсия">
+        <img class="scene__img marsyas-part" id="marsyas-arm-right" src="./assets/img/page-5/marsyas-arm-right.svg" alt="Правая рука Марсия">
+        <img class="scene__img marsyas-part" id="marsyas-flute"     src="./assets/img/page-5/marsyas-flute.svg"     alt="Флейта Марсия">
+
+        <!-- Части фигуры Аполлона (справа, 8 частей) -->
+        <img class="scene__img" id="apollo-leg-left"  src="./assets/img/page-5/apollo-leg-left.svg"  alt="Левая нога Аполлона">
+        <img class="scene__img" id="apollo-leg-right" src="./assets/img/page-5/apollo-leg-right.svg" alt="Правая нога Аполлона">
+        <img class="scene__img" id="apollo-harp"      src="./assets/img/page-5/apollo-harp.svg"      alt="Арфа Аполлона">
+        <img class="scene__img" id="apollo-torso"     src="./assets/img/page-5/apollo-torso.svg"     alt="Тело Аполлона">
+        <img class="scene__img" id="apollo-skirt"     src="./assets/img/page-5/apollo-skirt.svg"     alt="Юбка Аполлона">
+        <img class="scene__img" id="apollo-shoulder"  src="./assets/img/page-5/apollo-shoulder.svg"  alt="Плечо Аполлона">
+        <img class="scene__img" id="apollo-forearm"   src="./assets/img/page-5/apollo-forearm.svg"   alt="Предплечье Аполлона">
+        <img class="scene__img" id="apollo-hand"      src="./assets/img/page-5/apollo-hand.svg"      alt="Кисть Аполлона">
+
+        <!-- Нижний греческий меандр -->
+        <img class="scene__img" id="meander-bottom" src="./assets/img/page-5/meander-bottom.svg" alt="Орнамент">
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Логика сцены страницы 5 -->
+  <script src="./assets/page5.js"></script>
+
+  <noscript>
+    <div><img src="https://mc.yandex.ru/watch/104276774" style="position:absolute; left:-9999px;" alt=""></div>
+  </noscript>
+</body>
+
+</html>

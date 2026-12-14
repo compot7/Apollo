@@ -4,39 +4,39 @@
    считаются по макету Figma). Базовые стили — .scene__img в main.css.
    ========================================================================== */
 
-/* --- Текстовая колонка: позиционирование и фон --- */
+/* --- Текстовая колонка: обе косички + оранжевый фон по краям --- */
 #content {
   position: relative;
-  /* Терракотовая подложка строго под левой полосой шириной 36px */
-  background: linear-gradient(
-    to right,
-    #d15200 0,
-    #d15200 36px,
-    #ffffff 36px,
-    #ffffff 100%
-  );
+  margin-bottom: 0 !important;
+  padding-bottom: 90px;
+  background-color: #ffffff;
+  background-image:
+    url('./img/page-5/border-braid.svg'),
+    url('./img/page-5/border-braid.svg'),
+    linear-gradient(
+      to right,
+      #d15200 0,
+      #d15200 36px,
+      #ffffff 36px,
+      #ffffff calc(100% - 36px),
+      #d15200 calc(100% - 36px),
+      #d15200 100%
+    );
+  background-position: left top, right top, left top;
+  background-size: 36px 100%, 36px 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-attachment: scroll;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
   transition: scrollbar-color 0.4s ease;
 }
 
-/* Статичная левая косичка */
-#border-braid-left {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 36px;
-  height: 100%;
-  object-fit: cover;
-  z-index: 10;
-  pointer-events: none;
-}
-
-/* Отступы текстового блока, чтобы текст начинался строго после левой косички */
 #textbox {
+  position: relative;
   padding-left: 56px;
-  padding-right: 32px;
+  padding-right: 56px;
+  z-index: 2;
 }
 
 /* --- Скроллбар --- */
@@ -73,29 +73,18 @@
   cursor: crosshair;
 }
 
-/* Правая косичка на стыке текста и сцены */
-#border-braid {
-  left: 0;
-  top: 0;
-  width: 36px;
-  height: 100%;
-  object-fit: cover;
-  z-index: 9;
-  pointer-events: none;
-}
-
 /* Нижний греческий меандр */
 #meander-bottom {
-  left: 36px;
+  left: 0;
   bottom: 0;
-  width: calc(100% - 36px);
+  width: 100%;
   z-index: 8;
   pointer-events: none;
 }
 
 /* Змей Пифон */
 #python {
-  left: 36px;
+  left: 0;
   top: 0;
   width: 60.5%;
   z-index: 2;

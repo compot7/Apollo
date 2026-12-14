@@ -1,0 +1,153 @@
+/* ==========================================================================
+   8.css — сцена страницы 8 (Аполлон и Гиацинт).
+   ========================================================================== */
+
+/* --- Текстовая колонка: обе косички + оранжевый фон по краям --- */
+#content {
+  position: relative;
+  margin-bottom: 0 !important;
+  padding-bottom: 90px;
+  background-color: #ffffff;
+  background-image:
+    url('./img/page-5/border-braid.svg'),
+    url('./img/page-5/border-braid.svg'),
+    linear-gradient(
+      to right,
+      #d15200 0,
+      #d15200 36px,
+      #ffffff 36px,
+      #ffffff calc(100% - 36px),
+      #d15200 calc(100% - 36px),
+      #d15200 100%
+    );
+  background-position: left top, right top, left top;
+  background-size: 36px 100%, 36px 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-attachment: scroll;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.4s ease;
+}
+
+#textbox {
+  position: relative;
+  padding-left: 56px;
+  padding-right: 56px;
+  z-index: 2;
+}
+
+/* --- Скроллбар --- */
+#content::-webkit-scrollbar {
+  width: 6px;
+}
+
+#content::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+#content::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+#content.is-scrolling,
+#content:hover {
+  scrollbar-color: #d15200 transparent;
+}
+
+#content.is-scrolling::-webkit-scrollbar-thumb,
+#content:hover::-webkit-scrollbar-thumb {
+  background: #d15200;
+}
+
+#content::-webkit-scrollbar-thumb:hover {
+  background: #d15200;
+}
+
+/* --- Сцена --- */
+#scene {
+  background-color: #d15200;
+  user-select: none;
+}
+
+/* Нижний греческий меандр — оранжевый фон перекрывает всё, что заходит за него */
+#meander-bottom {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: #d15200;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* --- Слои сцены --- */
+
+/* Цветок гиацинта слева */
+#hyacinth-flower {
+  left: 3%;
+  top: 0;
+  width: 55%;
+  z-index: 7;
+  pointer-events: none;
+  transform-origin: bottom center;
+  transition: filter 0.8s ease;
+  animation: flowerSway 5.5s ease-in-out infinite;
+}
+
+#hyacinth-flower.bloomed {
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.45));
+}
+
+/* Полупрозрачная фигура Гиацинта (исчезает по кликам) */
+#hyacinthus {
+  left: 0%;
+  top: 57%;
+  width: 98%;
+  z-index: 3;
+  opacity: 0.85;
+  cursor: pointer;
+  transition: opacity 0.65s ease, filter 0.3s ease;
+}
+
+#hyacinthus:hover {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+#hyacinthus.vanished {
+  opacity: 0;
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Аполлон (поверх Гиацинта, не перехватывает клики) */
+#apollo {
+  left: 41%;
+  top: 35%;
+  width: 50%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* --- Кнопка «СЛЕДУЮЩИЙ МИФ» --- */
+#undertext {
+  width: 45%;
+  margin-top: 32px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  cursor: pointer;
+}
+
+#undertext.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* --- Фоновое покачивание цветка --- */
+@keyframes flowerSway {
+  0%, 100% { transform: rotate(-0.8deg); }
+  50%      { transform: rotate(0.8deg); }
+}

@@ -1,13 +1,21 @@
 /* ==========================================================================
-   title.css — стили титульного экрана (обложки) 16:9 без интерактива.
+   title.css — стили титульного экрана (обложки) на всю ширину без отступов.
    ========================================================================== */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #d15200;
+  overflow: hidden;
+}
 
 #title-main {
   width: 100vw;
-  height: 100%; /* Пропорция 16:9 */
-  max-height: 100vh;
-  max-width: 177.78vh;
-  margin: 0 auto;
+  height: 100vh;
+  margin: 0;
   position: relative;
   background-color: #d15200; /* Терракотовый фон */
   display: flex;

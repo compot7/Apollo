@@ -1,0 +1,279 @@
+/* ==========================================================================
+   10.css — сцена страницы 10 (Колесница рассвета).
+   ========================================================================== */
+
+/* --- Текстовая колонка: обе косички + оранжевый фон по краям --- */
+#content {
+  position: relative;
+  margin-bottom: 0 !important;
+  padding-bottom: 90px;
+  background-color: #ffffff;
+  background-image:
+    url('./img/page-5/border-braid.svg'),
+    url('./img/page-5/border-braid.svg'),
+    linear-gradient(
+      to right,
+      #d15200 0,
+      #d15200 36px,
+      #ffffff 36px,
+      #ffffff calc(100% - 36px),
+      #d15200 calc(100% - 36px),
+      #d15200 100%
+    );
+  background-position: left top, right top, left top;
+  background-size: 36px 100%, 36px 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-attachment: scroll;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.4s ease;
+}
+
+#textbox {
+  position: relative;
+  padding-left: 56px;
+  padding-right: 56px;
+  z-index: 2;
+}
+
+/* --- Скроллбар --- */
+#content::-webkit-scrollbar {
+  width: 6px;
+}
+
+#content::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+#content::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+#content.is-scrolling,
+#content:hover {
+  scrollbar-color: #d15200 transparent;
+}
+
+#content.is-scrolling::-webkit-scrollbar-thumb,
+#content:hover::-webkit-scrollbar-thumb {
+  background: #d15200;
+}
+
+#content::-webkit-scrollbar-thumb:hover {
+  background: #d15200;
+}
+
+/* --- Сцена --- */
+#scene {
+  background-color: #d15200;
+  user-select: none;
+}
+
+/* Нижний греческий меандр */
+#meander-bottom {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: #d15200;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* --- Фон: облака и солнце --- */
+#clouds {
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#sun {
+  left: 66.5%;
+  top: 19.5%;
+  width: 26.5%;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: center center;
+  transition: transform 1.2s ease, filter 1.2s ease;
+  animation: sunPulse 4.5s ease-in-out infinite;
+}
+
+#sun.radiant {
+  filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.95));
+  transform: scale(1.12);
+}
+
+/* ==========================================================================
+   КОЛЕСНИЦА И КОНЬ (интерактивная группа)
+   ========================================================================== */
+#chariot-group {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  transform-origin: 35% 78%;
+  will-change: transform, opacity;
+}
+
+.chariot-part {
+  cursor: pointer;
+  transition: filter 0.25s ease;
+}
+
+#chariot-group.hover .chariot-part {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
+}
+
+#chariot-group.running .chariot-part,
+#chariot-group.flying .chariot-part {
+  cursor: default;
+  filter: none;
+}
+
+/* Позиции частей */
+#chariot {
+  left: 11%;
+  top: 67.5%;
+  width: 16.0%;
+  z-index: 5;
+}
+
+#reins {
+  left: 22.0%;
+  top: 72.5%;
+  width: 16.5%;
+  z-index: 4;
+}
+
+#horse-body {
+  left: 24%;
+  top: 69.2%;
+  width: 22.5%;
+  z-index: 5;
+}
+
+#horse-leg-back-1 {
+  left: 26.6%;
+  top: 76.5%;
+  width: 9.5%;
+  z-index: 4;
+  transform-origin: 85% 10%;
+}
+
+#horse-leg-back-2 {
+  left: 31%;
+  top: 77%;
+  width: 6.5%;
+  z-index: 4;
+  transform-origin: 35% 10%;
+}
+
+#horse-leg-front-1 {
+  left: 39.5%;
+  top: 77.5%;
+  width: 7.5%;
+  z-index: 4;
+  transform-origin: 25% 10%;
+}
+
+#horse-leg-front-2 {
+  left: 41.5%;
+  top: 77.5%;
+  width: 7.5%;
+  z-index: 4;
+  transform-origin: 15% 15%;
+}
+
+/* --- Фаза 1: разбег (галоп) --- */
+#chariot-group.running {
+  animation: gallopBounce 0.32s ease-in-out infinite;
+}
+
+#chariot-group.running #horse-leg-back-1 {
+  animation: legGallopBack 0.32s ease-in-out infinite;
+}
+
+#chariot-group.running #horse-leg-back-2 {
+  animation: legGallopBack 0.32s ease-in-out -0.08s infinite;
+}
+
+#chariot-group.running #horse-leg-front-1 {
+  animation: legGallopFront 0.32s ease-in-out infinite;
+}
+
+#chariot-group.running #horse-leg-front-2 {
+  animation: legGallopFront 0.32s ease-in-out -0.08s infinite;
+}
+
+/* --- Фаза 2: взлёт к солнцу с уменьшением --- */
+#chariot-group.flying {
+  animation: flyToSun 3.4s cubic-bezier(0.3, 0.05, 0.45, 1) forwards;
+}
+
+#chariot-group.flying #horse-leg-back-1 {
+  animation: legGallopBack 0.26s ease-in-out infinite;
+}
+
+#chariot-group.flying #horse-leg-back-2 {
+  animation: legGallopBack 0.26s ease-in-out -0.06s infinite;
+}
+
+#chariot-group.flying #horse-leg-front-1 {
+  animation: legGallopFront 0.26s ease-in-out infinite;
+}
+
+#chariot-group.flying #horse-leg-front-2 {
+  animation: legGallopFront 0.26s ease-in-out -0.06s infinite;
+}
+
+/* --- Анимации --- */
+@keyframes sunPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.35));
+  }
+  50% {
+    transform: scale(1.04) rotate(6deg);
+    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.7));
+  }
+}
+
+@keyframes gallopBounce {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(1.2%, -1.4%); }
+}
+
+@keyframes legGallopBack {
+  0%, 100% { transform: rotate(-18deg); }
+  50%      { transform: rotate(22deg); }
+}
+
+@keyframes legGallopFront {
+  0%, 100% { transform: rotate(20deg); }
+  50%      { transform: rotate(-22deg); }
+}
+
+@keyframes flyToSun {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  18% {
+    transform: translate(8%, -4%) rotate(-8deg) scale(0.95);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(28%, -26%) rotate(-24deg) scale(0.55);
+    opacity: 1;
+  }
+  88% {
+    transform: translate(44%, -46%) rotate(-28deg) scale(0.18);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(48%, -50%) rotate(-30deg) scale(0.08);
+    opacity: 0;
+  }
+}

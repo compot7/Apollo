@@ -2,56 +2,38 @@
    4.css — сцена страницы 4 (Кифара Аполлона, руки и векторные струны).
    ========================================================================== */
 
-/* --- Текстовая колонка (аппаратно ускоренный скролл 60/120 FPS) --- */
+/* --- Текстовая колонка: обе косички + оранжевый фон по краям --- */
 #content {
   position: relative;
-  /* Терракотовая подложка строго под левой полосой шириной 36px */
-  background: linear-gradient(
-    to right,
-    #d15200 0,
-    #d15200 36px,
-    #ffffff 36px,
-    #ffffff 100%
-  );
+  margin-bottom: 0 !important;
+  padding-bottom: 90px;
+  background-color: #ffffff;
+  background-image:
+    url('./img/page-5/border-braid.svg'),
+    url('./img/page-5/border-braid.svg'),
+    linear-gradient(
+      to right,
+      #d15200 0,
+      #d15200 36px,
+      #ffffff 36px,
+      #ffffff calc(100% - 36px),
+      #d15200 calc(100% - 36px),
+      #d15200 100%
+    );
+  background-position: left top, right top, left top;
+  background-size: 36px 100%, 36px 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-attachment: scroll;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
   transition: scrollbar-color 0.4s ease;
 }
 
-/* --- Левая косичка --- */
-#border-braid-left {
-  position: fixed; /* Намертво приклеена к окну браузера */
-  top: 0;
-  left: 0;         /* Левый край экрана */
-  width: 36px;
-  height: 100vh;
-  background-color: #d15200;
-  object-fit: cover;
-  z-index: 10;
-  pointer-events: none;
-  transform: translateZ(0); /* Аппаратное ускорение */
-}
-
-/* --- Правая косичка --- */
-#border-braid-right {
-  position: fixed; /* Намертво приклеена к окну браузера */
-  top: 0;
-  left: 42.5%; /* Прижимаем к границе текстового блока (если он 50vw) */
-  width: 36px;
-  height: 100vh;
-  background-color: #d15200;
-  object-fit: cover;
-  z-index: 10;
-  pointer-events: none;
-  transform: translateZ(0);
-}
-
-/* Отступы текстового блока с учетом обеих косичек */
 #textbox {
   position: relative;
   padding-left: 56px;
-  padding-right: 56px; 
+  padding-right: 56px;
   z-index: 2;
 }
 
@@ -89,18 +71,19 @@
   user-select: none;
 }
 
-/* Нижний греческий меандр */
+/* Нижний греческий меандр — оранжевый фон перекрывает всё, что заходит за него */
 #meander-bottom {
-  left: 36px;
+  left: 0;
   bottom: 0;
-  width: calc(100% - 36px);
+  width: 100%;
+  background-color: #d15200;
   z-index: 8;
   pointer-events: none;
 }
 
 /* 1. Торс Аполлона и каркас кифары */
 #apollo-body {
-  left: 36px;
+  left: 0;
   top: 0;
   width: 100%;
   z-index: 2;
@@ -191,7 +174,7 @@
 
 /* Правая рука (снизу у струн) */
 #arm-right {
-  left: 0%;
+  left: -1%;
   top: 52.5%;
   width: 47%;
   z-index: 5;
@@ -200,7 +183,7 @@
 /* Группа пальцев правой руки (фаланги + кончики) */
 #right-fingers-group {
   position: absolute;
-  left: 34%;
+  left: 33%;
   top: 47%;
   width: 22%;
   height: 25%;
@@ -224,27 +207,6 @@
 /* Анимация совместного щипка струны правой кистью */
 #right-fingers-group.pluck-motion {
   transform: scale(0.96) translate(-4px, 3px) rotate(-5deg);
-}
-
-/* --- 4. Слой хитбоксов — ПОДНЯТ НАД РУКАМИ И ВСЕМИ ИЗОБРАЖЕНИЯМИ --- */
-#kithara-hitboxes-svg {
-  position: absolute;
-  left: 49%;
-  top: 0;
-  width: calc(100% - 36px);
-  height: 100%;
-  z-index: 10;           /* Выше всех рук и картинок */
-  pointer-events: none;  /* Сам SVG-контейнер прозрачен для кликов */
-  overflow: visible;
-}
-
-/* Невидимый широкий хитбокс для удобного нажатия */
-.string-hitbox {
-  stroke: transparent;
-  stroke-width: 38px;
-  stroke-linecap: round;
-  cursor: pointer;
-  pointer-events: stroke; /* Перехватывает клики и касания поверх всех картинок */
 }
 
 /* Вздрагивание сцены при ошибке */

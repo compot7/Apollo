@@ -1,32 +1,17 @@
 document.addEventListener('DOMContentLoaded', function() {
 
     const UI_CONFIG = {
-        totalStandardPages: 12, // кол-во стандартных страниц
-        imageExtension: 'png', // формат картинок которые скрипт подсасывает из table-of-content
+        totalStandardPages: 10, // кол-во стандартных страниц (0–10)
+        imageExtension: 'png',  // формат картинок из table-of-content
 
-        hiddenPages: ['6_1.html', '6_2.html', '6_3.html'],
-        //тут лежат нестандартные страницы (например, когда у вас несколько версий одной страницы должны переключаться скриптом и быть в разных html)
-        customPages: [
-            { filename: '6_1.html', label: '6.1', image: 'page-6-1', insertAfter: 6 },
-            { filename: '6_2.html', label: '6.2', image: 'page-6-2', insertAfter: 6 },
-            { filename: '6_3.html', label: '6.3', image: 'page-6-3', insertAfter: 6 },
-        ],
-        // тут страницы с нестандартными переходами
-        customNavigation: {
-            '6_1.html': { next: '6.html', prev: '6.html' },
-            '6_2.html': { next: '6.html', prev: '6.html' },
-            '6_3.html': { next: '6.html', prev: '6.html' },
+        hiddenPages: [],
+        customPages: [],
+        customNavigation: {},
+        disabledKeyboardPages: [],
 
-        },
-        //тут страницы на которых нужно выключит навигацию стрелками клавы
-        disabledKeyboardPages: ['6.html'],
-
-        //Тут лежат подсказки
+        // Подсказки для страниц
         pageHints: {
-            'index.html': 'Добро пожаловать! Нажмите кнопку "ЧИТАТЬ ДАЛЕЕ", чтобы начать.',
-            '6.html': 'Пройдите все двери чтобы попасть на следующую страницу.',
-
-
+            'index.html': 'Добро пожаловать! Нажмите кнопку "ЧИТАТЬ ДАЛЕЕ", чтобы начать.'
         }
     };
 
@@ -127,27 +112,34 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const content = el('div', 'content', {});
         content.appendChild(el('div', 'content__chapter', {}, [
-            el('img', 'preview', { draggable: 'false', id: 'chapter-one', src: getImagePath('page-1'), srcset: `${getImagePath('page-1')} 2x` })
+            el('img', 'preview', {
+                draggable: 'false',
+                id: 'chapter-one',
+                src: getImagePath(currentPage.image),
+                srcset: `${getImagePath(currentPage.image)} 2x`
+            })
         ]));
 
         pages.forEach(page => {
+            if (UI_CONFIG.hiddenPages && UI_CONFIG.hiddenPages.includes(page.filename)) {
+                return;
+            }
 
-        if (UI_CONFIG.hiddenPages && UI_CONFIG.hiddenPages.includes(page.filename)) {
-          return;
-        }
+            const isActive = page.filename === currentFilename;
+            const link = el('a', '', { draggable: 'false', href: page.filename });
+            const pageDiv = el('div', `content__page ${isActive ? 'active' : ''}`, {});
 
-        const isActive = page.filename === currentFilename;
-        const link = el('a', '', { draggable: 'false', href: page.filename });
-        const pageDiv = el('div', `content__page ${isActive ? 'active' : ''}`, {});
+            pageDiv.appendChild(el('img', 'content__play', { draggable: 'false', src: './svg/UI/tocPlay.svg' }));
+            pageDiv.appendChild(el('span', '', {}, [page.label]));
+            pageDiv.appendChild(el('img', 'preview', {
+                draggable: 'false',
+                id: getPageId(page.filename),
+                src: getImagePath(page.image),
+                srcset: `${getImagePath(page.image)} 2x`
+            }));
 
-        pageDiv.appendChild(el('img', 'content__play', { draggable: 'false', src: './svg/UI/tocPlay.svg' }));
-        pageDiv.appendChild(el('span', '', {}, [page.label]));
-        pageDiv.appendChild(el('img', 'preview', {
-          draggable: 'false', id: getPageId(page.filename), src: getImagePath(page.image), srcset: `${getImagePath(page.image)} 2x`
-        }));
-
-        link.appendChild(pageDiv);
-        content.appendChild(link);
+            link.appendChild(pageDiv);
+            content.appendChild(link);
         });
 
         toc.appendChild(content);
@@ -162,7 +154,7 @@ document.addEventListener('DOMContentLoaded', function() {
             el('img', '', { draggable: 'false', src: './svg/UI/arrowUp.svg', alt: 'Наверх' })
         ]);
         const nextBtn = el('button', 'button-black bottom', { id: 'UI__next-page-button' }, [
-            el('span','', {}, ['ЧИТАТЬ ДАЛЕЕ']),
+            el('span', '', {}, ['ЧИТАТЬ ДАЛЕЕ']),
             el('img', '', { draggable: 'false', src: './svg/UI/arrowRight.svg', alt: 'Вперед' })
         ]);
 
@@ -217,8 +209,17 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    function scrollToBottom() { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }
+    function scrollToTop() {
+        const contentBox = document.getElementById('content');
+        if (contentBox) contentBox.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToBottom() {
+        const contentBox = document.getElementById('content');
+        if (contentBox) contentBox.scrollTo({ top: contentBox.scrollHeight, behavior: 'smooth' });
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
 
     window.menuToggle = function() {
         const sidebar = document.getElementById('UI__sidebar');
@@ -247,6 +248,21 @@ document.addEventListener('DOMContentLoaded', function() {
     ui.nextBtn.addEventListener('click', (e) => { e.preventDefault(); navigate('next'); });
     ui.topBtn.addEventListener('click', (e) => { e.preventDefault(); scrollToTop(); });
     ui.bottomBtn.addEventListener('click', (e) => { e.preventDefault(); scrollToBottom(); });
+
+    // Кнопка «СЛЕДУЮЩИЙ МИФ» под текстом
+    const undertextBtn = document.getElementById('undertext');
+    if (undertextBtn) {
+        undertextBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            navigate('next');
+        });
+    }
+
+    window.addEventListener('message', (event) => {
+        if (!event.data || typeof event.data !== 'object') return;
+        if (event.data.type === 'NEXT_PAGE') navigate('next');
+        if (event.data.type === 'PREV_PAGE') navigate('prev');
+    });
 
     ui.hintBtn.addEventListener('click', (e) => {
         e.preventDefault();

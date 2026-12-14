@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>МИФЫ ДРЕВНЕЙ ГРЕЦИИ — страница 6</title>
+  <link rel="icon" type="image/png" href="./assets/img/icon.png">
+
+  <!-- Стили: main.css (всё общее + адаптивность), 6.css (только сцена), ui.css (интерфейс ридера) -->
+  <link rel="stylesheet" href="./assets/main.css">
+  <link rel="stylesheet" href="./assets/6.css">
+  <link rel="stylesheet" href="./assets/ui.css">
+
+  <!-- Снять лоадер сразу после загрузки страницы -->
+  <script>
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      if (loader) loader.remove();
+    });
+  </script>
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=104276774', 'ym');
+    ym(104276774, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", accurateTrackBounce: true, trackLinks: true });
+  </script>
+  <!-- /Yandex.Metrika counter -->
+
+  <script src="./postMessageHandler.js"></script>
+  <script src="./assets/ui.js"></script>
+</head>
+
+<body>
+
+  <!-- Прелоадер -->
+  <div id="loader">
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <main>
+
+    <!-- ================================================================
+         ТЕКСТ СТРАНИЦЫ 6
+         ================================================================ -->
+    <section id="content">
+      <div id="textbox">
+        <p>
+          В богатых стенах Трои жила Кассандра, дочь царя Приама, чья красота была столь же ослепительна, сколь целомудренна. Аполлон, увидев её приносящей жертвы в его храме, воспылал к ней страстью так сильно, что захотел жениться. Чтобы снискать её расположение, он предложил ей величайший из своих даров — способность видеть будущее. Кассандра, жаждавшая служить богу, согласилась. Мир для девушки мгновенно преобразился: она видела не только лица людей, но и тени, тянущиеся от них в завтрашний день — тени славы, любви, предательства и смерти. Она узрела саму ткань судьбы. Но, получив дар, Кассандра отказалась от замужества. Бог, чья любовь превратилась в ярость, не мог отнять дар — он был неотвратим. Вместо этого он излил на неё своё проклятие: «Ты будешь видеть всё, что грядёт, но никто никогда не поверит твоим словам». С этого мига Кассандра стала вестницей самой ужасной изолгавшейся истины. Она будет кричать о коварстве Елены, предскажет засаду перед деревянным конём, будет предрекать гибель отца и свою собственную смерть в микенских покоях. Её знание стало печатью одиночества, её ясновидение — нескончаемой пыткой быть услышанной, но не понятой.
+        </p>
+        <img id="undertext" src="./assets/img/page-6/next-myth-btn.svg" alt="Следующий миф">
+      </div>
+    </section>
+
+    <!-- ================================================================
+         СЦЕНА 6 — Кассандра (5 слоёв SVG, без интерактива)
+         ================================================================ -->
+    <div id="scene">
+      <div id="overflow-wrapper">
+        <!-- Молнии -->
+        <img class="scene__img" id="lightning"            src="./assets/img/page-6/lightning.svg"            alt="Молнии">
+
+        <!-- Тело и голова Кассандры -->
+        <img class="scene__img" id="cassandra-body"       src="./assets/img/page-6/cassandra-body.svg"       alt="Тело Кассандры">
+        <img class="scene__img" id="cassandra-head"       src="./assets/img/page-6/cassandra-head.svg"       alt="Голова Кассандры">
+
+        <!-- Руки -->
+        <img class="scene__img" id="cassandra-hand-left"  src="./assets/img/page-6/cassandra-hand-left.svg"  alt="Левая рука Кассандры">
+        <img class="scene__img" id="cassandra-hand-right" src="./assets/img/page-6/cassandra-hand-right.svg" alt="Правая рука Кассандры">
+
+        <!-- Нижний греческий меандр -->
+        <img class="scene__img" id="meander-bottom"       src="./assets/img/page-6/meander-bottom.svg"       alt="Орнамент">
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Логика страницы 6 (только кнопка перехода) -->
+  <script src="./assets/page6.js"></script>
+
+  <noscript>
+    <div><img src="https://mc.yandex.ru/watch/104276774" style="position:absolute; left:-9999px;" alt=""></div>
+  </noscript>
+</body>
+
+</html>

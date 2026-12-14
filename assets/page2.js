@@ -135,10 +135,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function navigateToPage(pageNum) {
+    const num = parseInt(pageNum, 10);
     if (window.parent && window.parent !== window) {
-      window.parent.postMessage({ type: 'GOTO_PAGE', page: parseInt(pageNum, 10) }, '*');
+      window.parent.postMessage({ type: 'GOTO_PAGE', page: num }, '*');
     } else {
-      window.location.href = './page' + pageNum + '.html';
+      window.location.href = num === 0 ? './index.html' : './' + num + '.html';
     }
   }
 

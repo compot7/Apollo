@@ -1,0 +1,337 @@
+/* ==========================================================================
+   5.css — сцена страницы 5 (Марсий и Аполлон).
+   ========================================================================== */
+
+/* --- Текстовая колонка: обе косички + оранжевый фон по краям до самого низа --- */
+#content {
+  position: relative;
+  margin-bottom: 0 !important;
+  padding-bottom: 90px;
+  background-color: #ffffff;
+  background-image:
+    url('./img/page-5/border-braid.svg'),
+    url('./img/page-5/border-braid.svg'),
+    linear-gradient(
+      to right,
+      #d15200 0,
+      #d15200 36px,
+      #ffffff 36px,
+      #ffffff calc(100% - 36px),
+      #d15200 calc(100% - 36px),
+      #d15200 100%
+    );
+  background-position: left top, right top, left top;
+  background-size: 36px 100%, 36px 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-attachment: scroll;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.4s ease;
+}
+
+/* Симметричные отступы, чтобы текст не залезал на косички */
+#textbox {
+  padding-left: 56px;
+  padding-right: 56px;
+}
+
+/* --- Скроллбар --- */
+#content::-webkit-scrollbar {
+  width: 6px;
+}
+
+#content::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+#content::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+#content.is-scrolling,
+#content:hover {
+  scrollbar-color: #d15200 transparent;
+}
+
+#content.is-scrolling::-webkit-scrollbar-thumb,
+#content:hover::-webkit-scrollbar-thumb {
+  background: #d15200;
+}
+
+#content::-webkit-scrollbar-thumb:hover {
+  background: #d15200;
+}
+
+/* --- Сцена --- */
+#scene {
+  background-color: #d15200;
+}
+
+/* Нижний греческий меандр на всю ширину сцены */
+#meander-bottom {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* --- Лианы (фоновое покачивание) --- */
+.liana {
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: top center;
+}
+
+#liana-1 {
+  left: 7%;
+  width: 5.5%;
+  height: 88%;
+  object-fit: cover;
+  animation: lianaSway 5.5s ease-in-out infinite;
+}
+
+#liana-2 {
+  left: 15.5%;
+  width: 5.5%;
+  height: 88%;
+  object-fit: cover;
+  animation: lianaSway 6.2s ease-in-out -1.8s infinite;
+}
+
+#liana-3 {
+  left: 52.5%;
+  width: 5.5%;
+  height: 70%;
+  object-fit: cover;
+  animation: lianaSway 4.8s ease-in-out -0.9s infinite;
+}
+
+/* --- Составные части Марсия (слева) --- */
+.marsyas-part {
+  cursor: pointer;
+  transition: transform 0.35s ease, filter 0.25s ease;
+}
+
+#scene.marsyas-hover .marsyas-part {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+#scene.marsyas-defeated .marsyas-part {
+  cursor: default;
+  filter: none;
+}
+
+#marsyas-leg-right {
+  left: 23.5%;
+  top: 61%;
+  width: 14.5%;
+  z-index: 3;
+}
+
+#marsyas-leg-left {
+  left: 31.0%;
+  top: 64.5%;
+  width: 16.5%;
+  z-index: 5;
+}
+
+#marsyas-torso {
+  left: 29%;
+  top: 45.5%;
+  width: 9.5%;
+  z-index: 4;
+}
+
+#marsyas-head {
+  left: 30.5%;
+  top: 37.5%;
+  width: 7.5%;
+  z-index: 5;
+  transform-origin: 45% 85%;
+  animation: marsyasPlayHead 1.6s ease-in-out infinite;
+}
+
+#marsyas-arm-left {
+  left: 35.5%;
+  top: 48.0%;
+  width: 11.5%;
+  z-index: 3;
+  transform-origin: 15% 25%;
+  animation: marsyasPlayArm 1.6s ease-in-out infinite;
+}
+
+#marsyas-arm-right {
+  left: 29.0%;
+  top: 49.7%;
+  width: 15.5%;
+  z-index: 6;
+  transform-origin: 15% 25%;
+  animation: marsyasPlayArm 1.6s ease-in-out infinite;
+}
+
+#marsyas-flute {
+  left: 35.6%;
+  top: 46.3%;
+  width: 16.0%;
+  z-index: 7;
+  transform-origin: 5% 15%;
+  animation: marsyasPlayFlute 1.6s ease-in-out infinite;
+}
+
+/* Состояние после клика: Марсий опускает голову и руки, флейта падает */
+#scene.marsyas-defeated #marsyas-head {
+  animation: none;
+  transform: rotate(16deg) translate(2%, 4%);
+}
+
+#scene.marsyas-defeated #marsyas-arm-left {
+  animation: none;
+  transform: rotate(28deg) translate(2%, 6%);
+}
+
+#scene.marsyas-defeated #marsyas-arm-right {
+  animation: none;
+  transform: rotate(34deg) translate(2%, 8%);
+}
+
+#marsyas-flute.dropped {
+  animation: fluteDrop 0.85s cubic-bezier(0.45, 0, 0.75, 0.5) forwards;
+}
+
+/* --- Составные части Аполлона (справа) --- */
+#apollo-leg-left {
+  left: 81.0%;
+  top: 69.2%;
+  width: 13.5%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+#apollo-leg-right {
+  left: 68.0%;
+  top: 68.9%;
+  width: 10.5%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+#apollo-harp {
+  left: 57.0%;
+  top: 35.0%;
+  width: 17.5%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+#apollo-torso {
+  left: 74%;
+  top: 27.2%;
+  width: 12.5%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#apollo-skirt {
+  left: 69%;
+  top: 50.8%;
+  width: 19.5%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#apollo-shoulder {
+  left: 70.5%;
+  top: 38.0%;
+  width: 9.0%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#apollo-forearm {
+  left: 62.5%;
+  top: 44.5%;
+  width: 12.5%;
+  z-index: 7;
+  pointer-events: none;
+  transform-origin: 85% 45%;
+  animation: apolloPlay 2.2s ease-in-out infinite;
+}
+
+#apollo-hand {
+  left: 58.5%;
+  top: 44.5%;
+  width: 6%;
+  z-index: 7;
+  pointer-events: none;
+  transform-origin: 80% 60%;
+  animation: apolloPlay 2.2s ease-in-out infinite;
+}
+
+/* --- Кнопка «СЛЕДУЮЩИЙ МИФ» (появляется после клика по Марсию) --- */
+#undertext {
+  width: 45%;
+  margin-top: 32px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  cursor: pointer;
+}
+
+#undertext.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* --- Анимации --- */
+@keyframes lianaSway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50%      { transform: rotate(1.2deg); }
+}
+
+@keyframes marsyasPlayHead {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-4deg); }
+}
+
+@keyframes marsyasPlayArm {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-3deg); }
+}
+
+@keyframes marsyasPlayFlute {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-4deg); }
+}
+
+@keyframes apolloPlay {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(5deg); }
+}
+
+#marsyas-flute.dropped {
+  animation: fluteDrop 1.05s cubic-bezier(0.35, 0, 0.65, 1) forwards;
+}
+
+@keyframes fluteDrop {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    /* Точка, от которой происходит отскок — выше */
+    transform: translate(25%, 330%) rotate(75deg);
+  }
+  72% {
+    /* Верхняя точка дуги отскока */
+    transform: translate(95%, 230%) rotate(130deg);
+  }
+  100% {
+    /* Финальная точка — ниже */
+    transform: translate(165%, 502%) rotate(164deg);
+  }
+}

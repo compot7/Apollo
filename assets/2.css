@@ -2,50 +2,39 @@
    2.css — сцена страницы 2 (Корабль в шторме, дельфин и видения).
    ========================================================================== */
 
-/* --- Текстовая колонка --- */
+/* --- Текстовая колонка: обе косички + оранжевый фон по краям --- */
 #content {
   position: relative;
-  /* Терракотовая подложка строго под левой полосой шириной 36px */
-  background: linear-gradient(
-    to right,
-    #d15200 0,
-    #d15200 36px,
-    #ffffff 36px,
-    #ffffff 100%
-  );
+  margin-bottom: 0 !important;
+  padding-bottom: 90px;
+  background-color: #ffffff;
+  background-image:
+    url('./img/page-5/border-braid.svg'),
+    url('./img/page-5/border-braid.svg'),
+    linear-gradient(
+      to right,
+      #d15200 0,
+      #d15200 36px,
+      #ffffff 36px,
+      #ffffff calc(100% - 36px),
+      #d15200 calc(100% - 36px),
+      #d15200 100%
+    );
+  background-position: left top, right top, left top;
+  background-size: 36px 100%, 36px 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-attachment: scroll;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
   transition: scrollbar-color 0.4s ease;
 }
 
-/* Статичная левая косичка */
-#border-braid-left {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 36px;
-  height: 100%;
-  object-fit: cover;
-  z-index: 10;
-  pointer-events: none;
-}
-
-/* Отступ текстового блока, чтобы буквы не наезжали на косичку */
 #textbox {
+  position: relative;
   padding-left: 56px;
-  padding-right: 32px;
-}
-
-/* Правая косичка (для сверки: те же 36px ширины) */
-#border-braid {
-  left: 0;
-  top: 0;
-  width: 36px;
-  height: 100%;
-  object-fit: cover;
-  z-index: 9;
-  pointer-events: none;
+  padding-right: 56px;
+  z-index: 2;
 }
 
 /* Прозрачный скроллбар с авто-появлением */
@@ -83,29 +72,19 @@
   overflow: hidden;
 }
 
-#border-braid {
-  left: 0;
-  top: 0;
-  width: 36px;
-  height: 100%;
-  object-fit: cover;
-  z-index: 9;
-  pointer-events: none;
-}
-
 #meander-bottom {
-  left: 36px;
+  left: 0;
   bottom: 0;
-  width: calc(100% - 36px);
+  width: 100%;
   z-index: 8;
   pointer-events: none;
 }
 
 /* 1. Грозовые тучи */
 #clouds {
-  left: 36px;
+  left: 0;
   top: 0;
-  width: 96%;
+  width: 100%;
   z-index: 2;
   transition: transform 0.6s ease, filter 1s ease;
 }
@@ -178,9 +157,9 @@
 
 #waves-container {
   position: absolute;
-  left: 36px;
+  left: 0;
   bottom: 0;
-  width: calc(100% - 36px);
+  width: 100%;
   height: 25%;
   overflow: hidden;
   z-index: 4;

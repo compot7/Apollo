@@ -1,0 +1,305 @@
+/* ==========================================================================
+   7.css — сцена страницы 7 (Аполлон и Дафна).
+   ========================================================================== */
+
+/* --- Текстовая колонка: обе косички + оранжевый фон по краям --- */
+#content {
+  position: relative;
+  margin-bottom: 0 !important;
+  padding-bottom: 90px;
+  background-color: #ffffff;
+  background-image:
+    url('./img/page-5/border-braid.svg'),
+    url('./img/page-5/border-braid.svg'),
+    linear-gradient(
+      to right,
+      #d15200 0,
+      #d15200 36px,
+      #ffffff 36px,
+      #ffffff calc(100% - 36px),
+      #d15200 calc(100% - 36px),
+      #d15200 100%
+    );
+  background-position: left top, right top, left top;
+  background-size: 36px 100%, 36px 100%, 100% 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-attachment: scroll;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.4s ease;
+}
+
+#textbox {
+  position: relative;
+  padding-left: 56px;
+  padding-right: 56px;
+  z-index: 2;
+}
+
+/* --- Скроллбар --- */
+#content::-webkit-scrollbar {
+  width: 6px;
+}
+
+#content::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+#content::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+#content.is-scrolling,
+#content:hover {
+  scrollbar-color: #d15200 transparent;
+}
+
+#content.is-scrolling::-webkit-scrollbar-thumb,
+#content:hover::-webkit-scrollbar-thumb {
+  background: #d15200;
+}
+
+#content::-webkit-scrollbar-thumb:hover {
+  background: #d15200;
+}
+
+/* --- Сцена --- */
+#scene {
+  background-color: #d15200;
+  user-select: none;
+}
+
+/* Верхний и нижний меандры */
+#meander-top {
+  left: 0;
+  top: 0;
+  width: 100%;
+  background-color: #d15200;
+  transform: scaleY(-1);
+  z-index: 8;
+  pointer-events: none;
+}
+
+#meander-bottom {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: #d15200;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   АПОЛЛОН (слева, 10 частей)
+   ========================================================================== */
+#apollo-group {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apollo-part {
+  cursor: pointer;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+}
+
+#apollo-group.hover .apollo-part {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+#apollo-head {
+  left: 27.8%;
+  top: 34.5%;
+  width: 7.5%;
+  z-index: 5;
+  transform-origin: 40% 85%;
+}
+
+#apollo-torso {
+  left: 16.5%;
+  top: 40.0%;
+  width: 16.5%;
+  z-index: 4;
+  transform-origin: 50% 85%;
+}
+
+#apollo-arm-back {
+  left: 6.5%;
+  top: 42.5%;
+  width: 21.5%;
+  z-index: 3;
+  transform-origin: 90% 15%;
+}
+
+#apollo-arm-front {
+  left: 27.5%;
+  top: 39.0%;
+  width: 22.0%;
+  z-index: 6;
+  transform-origin: 10% 25%;
+}
+
+#apollo-thigh-back {
+  left: 13%;
+  top: 58.0%;
+  width: 13.0%;
+  z-index: 3;
+}
+
+#apollo-shin-back {
+  left: 3.5%;
+  top: 70.8%;
+  width: 14.0%;
+  z-index: 3;
+}
+
+#apollo-foot-back {
+  left: 2.0%;
+  top: 79%;
+  width: 4.7%;
+  z-index: 3;
+}
+
+#apollo-thigh-front {
+  left: 18.5%;
+  top: 57.4%;
+  width: 15.5%;
+  z-index: 5;
+}
+
+#apollo-shin-front {
+  left: 30.5%;
+  top: 70%;
+  width: 5.0%;
+  z-index: 5;
+}
+
+#apollo-foot-front {
+  left: 33.0%;
+  top: 84.7%;
+  width: 7.5%;
+  z-index: 5;
+}
+
+/* Интерактив: при клике Аполлон подаётся вперёд и тянется рукой за Дафной */
+#apollo-group.reaching {
+  transform: translateX(3.5%);
+}
+
+#apollo-group.reaching #apollo-torso {
+  transform: rotate(6deg);
+}
+
+#apollo-group.reaching #apollo-head {
+  transform: translate(18%, 6%) rotate(5deg);
+}
+
+#apollo-group.reaching #apollo-arm-front {
+  transform: translate(14%, -4%) rotate(-10deg) scaleX(1.08);
+}
+
+#apollo-group.reaching #apollo-arm-back {
+  transform: rotate(12deg);
+}
+
+/* ==========================================================================
+   ДАФНА (справа, 5 частей — медленный бег на месте)
+   ========================================================================== */
+#daphne-group {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: daphneBob 1.8s ease-in-out infinite;
+}
+
+#daphne-head {
+  left: 47.5%;
+  top: 30.5%;
+  width: 40.5%;
+  z-index: 5;
+  transform-origin: 85% 75%;
+  animation: daphneHeadRun 1.8s ease-in-out infinite;
+}
+
+#daphne-torso {
+  left: 66.5%;
+  top: 45.0%;
+  width: 17.5%;
+  z-index: 4;
+}
+
+#daphne-arms {
+  left: 56.5%;
+  top: 44.0%;
+  width: 45.0%;
+  z-index: 6;
+  transform-origin: 50% 45%;
+  animation: daphneArmsRun 1.8s ease-in-out infinite;
+}
+
+#daphne-leg-back {
+  left: 42.5%;
+  top: 60.5%;
+  width: 28.0%;
+  z-index: 3;
+  transform-origin: 90% 10%;
+  animation: daphneLegBack 1.8s ease-in-out infinite;
+}
+
+#daphne-leg-front {
+  left: 66.5%;
+  top: 55.0%;
+  width: 27.0%;
+  z-index: 5;
+  transform-origin: 15% 10%;
+  animation: daphneLegFront 1.8s ease-in-out infinite;
+}
+
+/* --- Кнопка «СЛЕДУЮЩИЙ МИФ» --- */
+#undertext {
+  width: 45%;
+  margin-top: 32px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  cursor: pointer;
+}
+
+#undertext.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* --- Анимации медленного бега Дафны --- */
+@keyframes daphneBob {
+  0%, 100% { transform: translateY(0); }
+  25%      { transform: translateY(-1.4%); }
+  50%      { transform: translateY(0.4%); }
+  75%      { transform: translateY(-1.4%); }
+}
+
+@keyframes daphneHeadRun {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-2.5deg); }
+}
+
+@keyframes daphneArmsRun {
+  0%, 100% { transform: rotate(-5deg); }
+  50%      { transform: rotate(6deg); }
+}
+
+@keyframes daphneLegBack {
+  0%, 100% { transform: rotate(8deg); }
+  50%      { transform: rotate(-10deg); }
+}
+
+@keyframes daphneLegFront {
+  0%, 100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(10deg); }
+}
